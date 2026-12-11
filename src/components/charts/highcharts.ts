@@ -1,4 +1,5 @@
 import Highcharts from 'highcharts';
+import 'highcharts/highcharts-more';
 import 'highcharts/modules/accessibility';
 import 'highcharts/modules/exporting';
 import 'highcharts/modules/export-data';
@@ -38,6 +39,7 @@ Highcharts.setOptions({
     borderWidth: 1,
     backgroundColor: '#ffffff',
     shadow: false,
+    style: { color: '#191919' },
   },
   plotOptions: {
     series: {

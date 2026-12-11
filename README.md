@@ -14,6 +14,12 @@ Personal finance tools in one app. Built from the [bill-please](../bill-please) 
 
 Each month, interest is the opening balance × (MRR − discount) ÷ 12. The installment pays that interest first and the rest goes to principal. An extra payment goes to principal in full, and the installment stays the same, so the loan ends sooner.
 
+### Salary Tracker (`/salary-tracker`)
+
+- **History**: record your monthly base salary from the month each change took effect, and each bonus in the month it was paid. Each salary row shows its change in percent, and each bonus shows how many months of salary it was.
+- **Overview**: today's salary, its yearly growth since the first record, what you have earned this year, and the last bonus. Charts show the monthly salary over time and the salary and bonus earned each year. A table lists every raise with its size and the time since the one before.
+- **Simulator**: projects your salary and bonus from today to a chosen number of years ahead. Each scenario has a yearly raise, a yearly bonus in months of salary, and promotions that add a raise on top in a given month. Compare up to 8 scenarios by monthly salary, total earned and earnings per year, in future money or in today's money after inflation. The salary chart shows the salary that keeps up with your expected inflation as a dashed line, and a gray inflation risk band up to a high inflation rate. Each scenario shows the highest inflation it keeps up with, and turns red when that is below the inflation you expect.
+
 ## Adding a tool
 
 1. Create `src/tools/<tool>/` with its routes component and, if it keeps state, a slice.

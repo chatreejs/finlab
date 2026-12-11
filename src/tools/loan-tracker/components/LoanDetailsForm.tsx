@@ -15,7 +15,7 @@ import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { AppDispatch, RootState } from '@config';
-import { CURRENCIES } from '../currencies';
+import { CURRENCIES } from '@utils';
 import { getActivePlan, updateDetails } from '../slice';
 
 interface IDetailsForm {

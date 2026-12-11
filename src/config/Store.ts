@@ -18,6 +18,7 @@ import storage from 'redux-persist/es/storage';
 // import @config, which would make an import cycle.
 import { migrateToPlans } from '../tools/loan-tracker/migrations';
 import loanTrackerReducer from '../tools/loan-tracker/slice';
+import salaryTrackerReducer from '../tools/salary-tracker/slice';
 import { migrateLegacyStorage } from './legacy-storage';
 
 migrateLegacyStorage(window.localStorage);
@@ -45,6 +46,7 @@ const persistConfig = {
 // and the default reconciler keeps the tool's initial state.
 const rootReducer = combineReducers({
   loanTracker: loanTrackerReducer,
+  salaryTracker: salaryTrackerReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

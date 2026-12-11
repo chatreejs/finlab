@@ -16,9 +16,8 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
 import { AppDispatch } from '@config';
-import { formatMoney } from '@utils';
+import { CURRENCIES, formatMoney } from '@utils';
 import { annuityPayment } from '../amortization';
-import { CURRENCIES } from '../currencies';
 import { loanTrackerPath } from '../paths';
 import { addPlan } from '../slice';
 

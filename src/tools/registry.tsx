@@ -1,6 +1,7 @@
-import { BankOutlined } from '@ant-design/icons';
+import { BankOutlined, RiseOutlined } from '@ant-design/icons';
 
 import { LOAN_TRACKER_PATH } from './loan-tracker/paths';
+import { SALARY_TRACKER_PATH } from './salary-tracker/paths';
 
 export interface IFinLabTool {
   key: string;
@@ -24,5 +25,13 @@ export const TOOLS: IFinLabTool[] = [
       'Track a loan’s amortization as MRR and discounts change, and simulate extra principal payments.',
     icon: <BankOutlined />,
     path: LOAN_TRACKER_PATH,
+  },
+  {
+    key: 'salary-tracker',
+    name: 'Salary Tracker',
+    description:
+      'Record your salary changes and bonuses, see how fast your pay grows, and project it under different raise and promotion scenarios.',
+    icon: <RiseOutlined />,
+    path: SALARY_TRACKER_PATH,
   },
 ];

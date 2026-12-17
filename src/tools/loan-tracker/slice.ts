@@ -7,9 +7,11 @@ import {
   ILoanPromotion,
   ILoanState,
   ILoanTrackerState,
+  IRefinanceOffer,
   ITimelineEntry,
   TimelineKey,
 } from './interfaces';
+import { MAX_OFFERS } from './refinance';
 import { SAMPLE_LOAN } from './sample-loan';
 
 export const SAMPLE_PLAN_ID = 'sample';
@@ -177,6 +179,31 @@ const loanTrackerSlice = createSlice({
         extra.enabled = true;
       }
     },
+    /** Adds an offer, up to `MAX_OFFERS`, or replaces the one with its id */
+    upsertRefinanceOffer: {
+      reducer(state, action: PayloadAction<IRefinanceOffer>) {
+        const plan = getActivePlan(state);
+        const offers = (plan.refinanceOffers ??= []);
+        const index = offers.findIndex((o) => o.id === action.payload.id);
+        if (index >= 0) offers[index] = action.payload;
+        else if (offers.length < MAX_OFFERS) offers.push(action.payload);
+      },
+      prepare(payload: Omit<IRefinanceOffer, 'id'> & { id?: string }) {
+        return { payload: { ...payload, id: payload.id ?? nanoid() } };
+      },
+    },
+    removeRefinanceOffer(state, action: PayloadAction<string>) {
+      const plan = getActivePlan(state);
+      plan.refinanceOffers = plan.refinanceOffers?.filter(
+        (o) => o.id !== action.payload,
+      );
+    },
+    toggleRefinanceOffer(state, action: PayloadAction<string>) {
+      const offer = getActivePlan(state).refinanceOffers?.find(
+        (o) => o.id === action.payload,
+      );
+      if (offer) offer.enabled = !offer.enabled;
+    },
     clearSimulatedExtraPayments(state) {
       const plan = getActivePlan(state);
       plan.extraPayments = plan.extraPayments.filter(
@@ -202,4 +229,7 @@ export const {
   toggleExtraPayment,
   markExtraPaymentActual,
   clearSimulatedExtraPayments,
+  upsertRefinanceOffer,
+  removeRefinanceOffer,
+  toggleRefinanceOffer,
 } = loanTrackerSlice.actions;

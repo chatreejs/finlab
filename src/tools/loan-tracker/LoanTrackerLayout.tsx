@@ -5,6 +5,7 @@ import {
   DashboardOutlined,
   PlusOutlined,
   SettingOutlined,
+  SwapOutlined,
   TableOutlined,
 } from '@ant-design/icons';
 import { Button, Divider, Menu, Select, Space, Tooltip } from 'antd';
@@ -54,6 +55,11 @@ const PAGES = [
     key: loanTrackerPath('simulator'),
     label: 'Simulator',
     icon: <CalculatorOutlined />,
+  },
+  {
+    key: loanTrackerPath('refinance'),
+    label: 'Refinance',
+    icon: <SwapOutlined />,
   },
   {
     key: loanTrackerPath('settings'),

@@ -72,6 +72,8 @@ export interface ILoanState {
   extraPayments: IExtraPayment[];
   /** Missing in plans made before promotions existed */
   promotion?: ILoanPromotion;
+  /** Refinance and retention offers to compare. Missing in older plans. */
+  refinanceOffers?: IRefinanceOffer[];
 }
 
 export interface IScheduleRow {
@@ -114,4 +116,41 @@ export interface ILoanPlan extends ILoanState {
 export interface ILoanTrackerState {
   plans: ILoanPlan[];
   activePlanId: string;
+}
+
+/** `retention` re-prices the loan at the same bank; `refinance` moves it to a new bank */
+export type RefinanceKind = 'retention' | 'refinance';
+
+export type RefinanceCostKey =
+  'prepaymentPenalty' | 'registrationFee' | 'fixedFees' | 'retentionFee';
+
+export interface IRefinanceCost {
+  /** `percent` is a share of the balance at the switch */
+  basis: 'percent' | 'amount';
+  value: number;
+  /** Added to the new loan balance instead of paid in cash */
+  financed: boolean;
+}
+
+/**
+ * An offer to re-price or move the loan from `switchMonth`. It starts a new
+ * contract there, so promotion years count from its first installment.
+ */
+export interface IRefinanceOffer {
+  id: string;
+  name: string;
+  kind: RefinanceKind;
+  /** The first installment under the offer */
+  switchMonth: YearMonth;
+  /** The new bank's MRR. A retention offer follows the plan's MRR timeline. */
+  mrr: number;
+  /** Rates of the offer's first 3 years */
+  years: [IPromotionYear, IPromotionYear, IPromotionYear];
+  /** The discount off MRR after the promotion years */
+  mrrDiscountAfter: number;
+  /** Replaces the plan's installment. Missing keeps the current one. */
+  installment?: number;
+  costs: Record<RefinanceCostKey, IRefinanceCost>;
+  /** Whether the comparison shows the offer */
+  enabled: boolean;
 }
